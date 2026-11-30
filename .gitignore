@@ -1,0 +1,19 @@
+## .NET / C#
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.user
+*.suo
+*.cache
+
+## Visual Studio
+.vs/
+*.rsuser
+[Dd]ebug/
+[Rr]elease/
+
+## OS
+Thumbs.db
+.DS_Store
