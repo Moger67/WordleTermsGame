@@ -91,6 +91,9 @@ public sealed class GameEngine
     /// </summary>
     public List<LetterResult> SubmitAttempt(string rawAttempt)
     {
+        if (IsGameOver || AttemptsLeft <= 0)
+            throw new InvalidOperationException("Игра уже завершена, попытки недоступны.");
+
         string attempt = rawAttempt.Trim().ToUpperInvariant();
         _usedWords.Add(attempt);
         AttemptsLeft--;
