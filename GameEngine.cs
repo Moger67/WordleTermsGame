@@ -35,6 +35,7 @@ public sealed class GameEngine
 
     private readonly HashSet<string> _usedWords = new();
     private readonly HashSet<int> _revealedPositions = new();
+    private readonly HashSet<int> _guessedPositions = new();
 
     public string TargetWord { get; private set; } = string.Empty;
     public int AttemptsLeft { get; private set; }
@@ -54,6 +55,7 @@ public sealed class GameEngine
         IsWon = false;
         _usedWords.Clear();
         _revealedPositions.Clear();
+        _guessedPositions.Clear();
     }
 
     /// <summary>
@@ -96,6 +98,11 @@ public sealed class GameEngine
         AttemptsLeft--;
 
         var result = WordComparer.Compare(TargetWord, attempt);
+        for (int i = 0; i < result.Count; i++)
+        {
+            if (result[i].State == LetterState.Correct)
+                _guessedPositions.Add(i);
+        }
 
         if (attempt == TargetWord)
         {
@@ -120,7 +127,7 @@ public sealed class GameEngine
             return null;
 
         var unrevealed = Enumerable.Range(0, TargetWord.Length)
-            .Where(i => !_revealedPositions.Contains(i))
+            .Where(i => !_revealedPositions.Contains(i) && !_guessedPositions.Contains(i))
             .ToList();
 
         if (unrevealed.Count == 0)
